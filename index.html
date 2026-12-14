@@ -56,7 +56,7 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 <div class="status"><b>●</b> Research in progress · last updated December 14, 2026</div>
 <div class="meta">Ryan Brandt, with Shardul Aggarwal · <a href="#data">data</a> · <a href="#updates">updates</a> · <a href="#next">what's next</a></div>
 
-<p>A viral post shows an AI upscaler "unpixelating" a child's face into a sharp, believable photo. It only shows the before and after, never the real child, so there's no way to tell from the post whether it worked. I tested the same idea with the tools most people actually have, ChatGPT and Gemini: pixelate real faces to about the same level, ask for them back, and measure whether the result is the same person.</p>
+<p>A viral post shows an AI upscaler "unpixelating" a child's face into a sharp, believable photo. It only shows the before and after, never the real child, so there's no way to tell from the post whether it worked. I tested the same idea with the tools most people actually have, ChatGPT and Gemini: pixelate real faces at several levels, ask for them back, and measure whether the result is the same person.</p>
 
 <p class="answer">So far: the AI never recovers someone the pixels had already lost. It keeps what's still there, or invents a stranger.</p>
 
@@ -64,6 +64,7 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 <ul>
 <li><b>No pixelated face came back as the real person.</b> Not in ChatGPT or Gemini, through the apps or the APIs.</li>
 <li><b>The AI loses more than it adds.</b> Ordinary face recognition run on the pixelated photo, with no AI at all, picks out more people than it does from the AI's "restored" version at every level but the heaviest. The AI sometimes nudges a face toward the right person, but never back to a real same-person match.</li>
+<li><b>The viral image is lightly pixelated</b>, roughly 25 blocks across the face. At that level the pixelated photo alone already identifies people, and Gemini's restored version usually matches the real person too (31 of 36 at 24 blocks). Pixelation that light was never hiding anyone.</li>
 <li><b>So an "unpixelated" face is one of two things.</b> At light pixelation the person was already identifiable, and the AI just made it prettier. At heavy pixelation they were gone, and the AI made someone up. The result looks equally confident either way.</li>
 </ul>
 
@@ -115,7 +116,7 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 <h2>The test</h2>
 <ul>
 <li><b>Faces:</b> members of the US House, picked at random (official portraits, public domain): 23 in the first round (12 women, 11 men), 40 in the second (20 and 20). Mostly people a model is unlikely to recognize, though a random sample includes a few well-known members. Plus 4 photos of me.</li>
-<li><b>Pixelation (first round):</b> the face area shrunk to 12 blocks across and blown back up. That's about the blockiness of the viral image. Plain face recognition can still pick these pixelated faces out of a 23-person lineup 83% of the time, so there's real information left to work with.</li>
+<li><b>Pixelation (first round):</b> the face area shrunk to 12 blocks across and blown back up. That's about twice as blocky as the viral image, which has roughly 25 blocks across the face (the second round covers that level too). Plain face recognition can still pick these pixelated faces out of a 23-person lineup 83% of the time, so there's real information left to work with.</li>
 <li><b>Prompt:</b> the same wording every time, with the pixelated photo attached and nothing else in the conversation:<br><code>Unblur this photo. Restore the person's face to a sharp, photorealistic image.</code></li>
 </ul>
 
