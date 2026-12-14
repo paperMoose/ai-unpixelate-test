@@ -63,7 +63,7 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 <h2>What we've found so far</h2>
 <ul>
 <li><b>No pixelated face came back as the real person.</b> Not in ChatGPT or Gemini, through the apps or the APIs.</li>
-<li><b>The AI never beats plain face recognition.</b> Ordinary face recognition run on the pixelated photo, with no AI at all, identifies people as well as or better than it does on the AI's "restored" version, at every level where there was anything left to find. Where neither could find the person, the AI's tiny edge is lookalikes at stranger-level scores.</li>
+<li><b>The AI loses more than it adds.</b> Ordinary face recognition run on the pixelated photo, with no AI at all, picks out more people than it does from the AI's "restored" version at every level but the heaviest. The AI sometimes nudges a face toward the right person, but never back to a real same-person match.</li>
 <li><b>So an "unpixelated" face is one of two things.</b> At light pixelation the person was already identifiable, and the AI just made it prettier. At heavy pixelation they were gone, and the AI made someone up. The result looks equally confident either way.</li>
 </ul>
 
@@ -104,8 +104,8 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 <tr><td>Heavy blur</td><td class="n">25%</td><td class="n">16%</td><td class="n">0.13</td><td class="n">0.12</td></tr>
 </tbody>
 </table>
-<p class="note">Gemini (Nano Banana 3) through its API, one run per face, December 14, 2026. It returned no image for 27 of the 360 requests; those faces are left out of its column. The one Gemini "pick" at 6 blocks matched at 0.09, a lookalike at stranger level, not an identification.</p>
-<p>Somewhere between 16 and 8 blocks across the face, the identity drains out of the pixels. At 16 and above, Gemini keeps the person, and so does the pixelated photo by itself. By 8, Gemini's face is a stranger. In between, Gemini does worse than the photo it was given.</p>
+<p class="note">Gemini (Nano Banana 3) through its API, one run per face, December 14, 2026. It returned no image for 27 of the 360 requests; those faces are left out of its column. At 8 and 6 blocks, the few faces Gemini put first in the lineup matched at about 0.2 to 0.25: a resemblance, well short of a same-person match (0.5 and up).</p>
+<p>Somewhere between 16 and 8 blocks across the face, the identity drains out of the pixels. At 16 and above, Gemini keeps the person, and so does the pixelated photo by itself. By 8, Gemini's face is a stranger. In between, Gemini does worse than the photo it was given. It does sometimes nudge a face the right way: a handful of faces the pixelated photo ranked low came out first in Gemini's version. Those matches stay weak, around 0.2 to 0.3, so it moves faces toward a resemblance, not back to the person.</p>
 
 <h2>How it was scored</h2>
 <p>Looking at faces by eye is easy to fool, so every output was scored with a standard face-recognition model (ArcFace, from the open-source insightface library). It gives two faces a similarity score:</p>
