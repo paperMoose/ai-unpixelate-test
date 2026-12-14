@@ -54,7 +54,7 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 
 <h1>Can AI unpixelate a face?</h1>
 <div class="status"><b>●</b> Research in progress · last updated December 14, 2026</div>
-<div class="meta">Ryan Brandt, with Shardul Aggarwal · <a href="#updates">updates</a> · <a href="#next">what's next</a></div>
+<div class="meta">Ryan Brandt, with Shardul Aggarwal · <a href="#data">data</a> · <a href="#updates">updates</a> · <a href="#next">what's next</a></div>
 
 <p>A viral post shows an AI upscaler "unpixelating" a child's face into a sharp, believable photo. It only shows the before and after, never the real child, so there's no way to tell from the post whether it worked. I tested the same idea with the tools most people actually have, ChatGPT and Gemini: pixelate real faces to about the same level, ask for them back, and measure whether the result is the same person.</p>
 
@@ -163,6 +163,13 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 <li>Famous people are different. Models often recognize them from the setting and draw them back. That's a separate write-up, coming.</li>
 </ul>
 
+<h2 id="data">Data</h2>
+<p>Every score from the second round is on Hugging Face: <a href="https://huggingface.co/datasets/rbrandt810/ai-unpixelate-faces">rbrandt810/ai-unpixelate-faces</a>. One row per face, level and source, with the similarity, the lineup rank and whether the model refused. The code is there too.</p>
+<ul>
+<li>One face and the black-bar control are held back while we finish telling the model makers what we found. They'll be added by early January.</li>
+<li>The AI-generated faces aren't published and won't be. They're made-up faces with real people's names attached.</li>
+</ul>
+
 <h2 id="next">What's next</h2>
 <ul>
 <li>More models: OpenAI's image API, Gemini Pro, an open model, and classic face-restoration tools.</li>
@@ -173,7 +180,7 @@ footer{margin-top:60px;color:var(--soft);font-size:14px;border-top:1px solid var
 
 <h2 id="updates">Updates</h2>
 <ul class="log">
-<li><b>Dec 14, 2026:</b> Second round. 40 faces, five pixelation levels and two blur levels, scored against all 425 House members. Added the curve above.</li>
+<li><b>Dec 14, 2026:</b> Second round. 40 faces, five pixelation levels and two blur levels, scored against all 425 House members. Added the curve above. Scores published on Hugging Face.</li>
 <li><b>Dec 13, 2026:</b> First round. 23 faces at 12 blocks, ChatGPT and Gemini apps and APIs. Page first published.</li>
 </ul>
 
